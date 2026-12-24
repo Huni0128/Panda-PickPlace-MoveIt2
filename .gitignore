@@ -1,66 +1,15 @@
-# === Build artifacts ===
+# colcon 빌드 결과물
 build/
-build_isolated/
 install/
-install_isolated/
-devel/
-devel_isolated/
 log/
-logs/
-test_results/
 
-# === ROS interface generated code ===
-msg_gen/
-srv_gen/
-msg/_*.py
-srv/_*.py
-msg/*Action.msg
-msg/*ActionFeedback.msg
-msg/*ActionGoal.msg
-msg/*ActionResult.msg
-msg/*Feedback.msg
-msg/*Goal.msg
-msg/*Result.msg
-
-# === Python cache ===
+# Python 캐시
 __pycache__/
 *.pyc
-*.pyo
-*.pyd
 
-# === Dynamic reconfigure generated ===
-*.cfgc
-/cfg/cpp/
-/cfg/*.py
-
-# === Docs ===
-*.dox
-*.wikidoc
-
-# === Editor / IDE files ===
+# 에디터 / IDE
 .vscode/
 .idea/
-.project
-.cproject
-*.user
-qtcreator-*
-
-# === Misc dev files ===
-CMakeLists.txt.user
-CATKIN_IGNORE
 *~
-.#*
-
-# === Point cloud / binary data ===
-*.pcd
-
-# === RViz, launch artifacts ===
-*.launch.pyc
+*.swp
 *.bak
-
-# === Planning-specific files (e.g., MoveIt) ===
-/planning/cfg/
-/planning/docs/
-/planning/src/
-
-
