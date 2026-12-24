@@ -49,16 +49,26 @@ panda_pick_place_sim/
 
 ## 실행 방법
 
-### 1. 워크스페이스 생성 및 클론
+### 1. 클론
+
+저장소 자체가 ROS 2 워크스페이스 구조(`src/panda_pick_place_sim`)이므로, 워크스페이스 위치에 그대로 클론합니다.
 
 ```bash
-mkdir -p ~/ros2_ws/src
-cd ~/ros2_ws/src
-git clone https://github.com/YOUR_USERNAME/panda_pick_place_sim.git
-cd ..
+git clone https://github.com/Huni0128/Panda-PickPlace-MoveIt2.git ~/panda_ws
+cd ~/panda_ws
 ```
 
-### 2. 환경 설정 스크립트 실행
+### 2. 의존성 설치 및 빌드
+
+필수 패키지가 없다면 아래 [의존성 설치](#의존성-설치)를 먼저 진행합니다.
+
+```bash
+source /opt/ros/jazzy/setup.bash
+rosdep install --from-paths src --ignore-src -r -y
+colcon build --packages-select panda_pick_place_sim
+```
+
+### 3. 환경 설정 스크립트 실행
 
 ```bash
 source src/panda_pick_place_sim/setup_env.sh
@@ -66,11 +76,11 @@ source src/panda_pick_place_sim/setup_env.sh
 
 - ROS 2 Jazzy 설치 확인 및 설정
 - colcon, rosdep, RViz 설치 여부 확인
-- 빌드 여부 및 워크스페이스 자동 소싱
+- 빌드 여부 확인 및 워크스페이스 자동 소싱
 
 ---
 
-### 3. 시뮬레이션 실행
+### 4. 시뮬레이션 실행
 
 **터미널 1 – RViz 및 컨트롤러 실행**
 
@@ -101,12 +111,11 @@ sudo apt install \
   build-essential
 ```
 
-### rosdep 초기화 및 의존성 설치
+### rosdep 초기화 (최초 1회)
 
 ```bash
 sudo rosdep init
 rosdep update
-rosdep install --from-paths src --ignore-src -r -y
 ```
 
 ---
