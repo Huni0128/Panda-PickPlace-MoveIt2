@@ -23,11 +23,22 @@
   <depend>control_msgs</depend>       
   <depend>robot_state_publisher</depend>
   <depend>controller_manager</depend>
-  <depend>warehouse_ros_mongo</depend>
   <depend>xacro</depend>
   <depend>rviz2</depend>
   <depend>moveit_configs_utils</depend>
   <depend>ament_index_python</depend>
+
+  <!-- Run dependencies: demo.launch.py와 config에서 사용하는 패키지 -->
+  <exec_depend>moveit_resources_panda_description</exec_depend>  <!-- panda.urdf.xacro가 include하는 로봇 모델 -->
+  <exec_depend>moveit_ros_move_group</exec_depend>
+  <exec_depend>moveit_simple_controller_manager</exec_depend>
+  <exec_depend>moveit_planners</exec_depend>                     <!-- OMPL, CHOMP, STOMP, PILZ -->
+  <exec_depend>moveit_ros_visualization</exec_depend>            <!-- RViz MotionPlanning 플러그인 -->
+  <exec_depend>rviz_visual_tools</exec_depend>                   <!-- moveit.rviz의 RvizVisualToolsGui 패널 -->
+  <exec_depend>hardware_interface</exec_depend>                  <!-- mock_components/GenericSystem -->
+  <exec_depend>joint_state_broadcaster</exec_depend>
+  <exec_depend>joint_trajectory_controller</exec_depend>
+  <exec_depend>gripper_controllers</exec_depend>                 <!-- position_controllers/GripperActionController -->
 
   <export>
     <build_type>ament_cmake</build_type>
