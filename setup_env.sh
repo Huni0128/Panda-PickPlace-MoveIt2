@@ -17,7 +17,7 @@ echo "[2] Locating workspace root..."
 WORKSPACE_ROOT=$(ros2 pkg prefix panda_pick_place_sim 2>/dev/null | sed 's|/install.*||')
 if [ -z "$WORKSPACE_ROOT" ]; then
   echo "Could not locate panda_pick_place_sim via ros2 pkg. Falling back to relative path."
-  WORKSPACE_ROOT=$(realpath "$(dirname "$0")/../..")
+  WORKSPACE_ROOT=$(realpath "$(dirname "${BASH_SOURCE[0]}")")
 fi
 echo "Found workspace: $WORKSPACE_ROOT"
 

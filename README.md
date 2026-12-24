@@ -30,19 +30,22 @@ MoveIt2를 사용하면 슬라이더 또는 마우스를 통해 개별 관절이
 ## 프로젝트 구조
 
 ```
-panda_pick_place_sim/
-├── launch/                  # demo.launch.py 포함 (RViz + 컨트롤러 실행)
-├── rviz/                    # moveit.rviz (시각화 레이아웃 설정)
-├── src/
-│   ├── main.cpp             # 전체 흐름 제어
-│   ├── add_objects.cpp      # 테이블, 박스, 플랫폼 오브젝트 등록
-│   ├── motion_planner.cpp   # 경로 계획 함수
-│   ├── gripper_control.cpp  # 그리퍼 제어 함수
-│   └── pose_utils.cpp       # Pose 유틸 함수
-├── include/                 # 각 모듈용 헤더
-├── setup_env.sh             # ROS 환경 및 워크스페이스 설정 스크립트
-├── CMakeLists.txt
-└── package.xml
+Panda-PickPlace-MoveIt2/
+├── setup_env.sh                 # ROS 환경 및 워크스페이스 설정 스크립트
+├── docs/                        # 데모 GIF
+└── src/panda_pick_place_sim/
+    ├── launch/                  # demo.launch.py 포함 (RViz + 컨트롤러 실행)
+    ├── rviz/                    # moveit.rviz (시각화 레이아웃 설정)
+    ├── src/
+    │   ├── main.cpp             # 전체 흐름 제어
+    │   ├── add_objects.cpp      # 테이블, 박스, 플랫폼 오브젝트 등록
+    │   ├── motion_planner.cpp   # 경로 계획 함수
+    │   ├── gripper_control.cpp  # 그리퍼 제어 함수
+    │   └── pose_utils.cpp       # Pose 유틸 함수
+    ├── include/                 # 각 모듈용 헤더
+    ├── config/                  # MoveIt·ros2_control 설정
+    ├── CMakeLists.txt
+    └── package.xml
 ```
 
 ---
@@ -71,7 +74,7 @@ colcon build --packages-select panda_pick_place_sim
 ### 3. 환경 설정 스크립트 실행
 
 ```bash
-source src/panda_pick_place_sim/setup_env.sh
+source setup_env.sh
 ```
 
 - ROS 2 Jazzy 설치 확인 및 설정
